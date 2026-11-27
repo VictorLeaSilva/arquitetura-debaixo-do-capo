@@ -218,7 +218,7 @@ Base `/api/v1/lab`. Fonte da verdade: `backend/src/main/resources/openapi/lab-ap
 
 Corpo do `POST`: `{"variants": ["bad","good"], "parameters": {"sizes": [1000, 5000], "repetitions": 3}}`.
 
-Corpo de sucesso (201 e 200): `id`, `experimentId`, `status`, `startedAt`, `finishedAt`, `traceId`, `environment`, `parameters` (efetivos), `results[]` = `{variant, size?, measurements: {<id>: número}, checksum?}`, `fairness` = `{type, sameResult?}` e `failureReason` (só em `FAILED`).
+Corpo de sucesso (201 e 200): `id`, `experimentId`, `status`, `startedAt`, `finishedAt`, `traceId`, `environment`, `parameters` (efetivos), `results[]` = `{variant, size?, measurements: {<id>: número}, checksum?}`, `fairness` = `{type, sameResult?}` e `failureReason` (só em `FAILED`). A ordem das chaves de `measurements` não é contrato: quem as mostra usa a ordem de `measurements[]` do descritor (Q-047).
 
 CORS: só a origem `http://localhost:5173` é permitida (AC-RNF-009.4), em `/api/**`, com os métodos `GET` e `POST`, o header `Content-Type` e o `Location` exposto. Uma requisição de outra origem recebe o `403` padrão do Spring, sem o header (Q-045).
 
